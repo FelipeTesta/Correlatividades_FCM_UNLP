@@ -252,3 +252,13 @@ Fonte oficial principal: med.unlp.edu.ar/index.php/inscripciones (worker avisa p
 - [ ] Corregir el scroll en retrato móvil (Modo Árbol): espacio vacío debajo del contenido visual — transform: scale no afecta el layout real
 - NOTA: exportar/importar estado NUNCA existió (mención falsa ya removida del app/README) — no reintroducir sin pedido
 - NOTA: mover el scroll de toda la página en el Modo Árbol fue REVERTIDO (scroll queda en .tree-wrapper, barra superior fija) — no reintentar
+
+## Infra — `cartelera-stats` (dashboard externo, 2026-11-24)
+
+Publicado: https://cartelera-stats.felipestesta.workers.dev · código em `../cartelera-stats/` (fora do repo) · docs em `cartelera-stats/README.md`.
+
+- [ ] Opcional: proteger com `STATS_TOKEN` no `wrangler.toml` do Worker externo (hoje é público: só agregados, nenhum dado pessoal).
+- [ ] Opcional: domínio próprio (`[[routes]]` com `custom_domain`) — avaliar antes se `cartelera-proxy` já responde no mesmo hostname.
+- [ ] Opcional: destravar a integração Cloudflare MCP desta máquina (`opencode mcp auth cloudflare`) — hoje `cloudflare`, `cloudflare-bindings`, `cloudflare-builds` e `cloudflare-observability` estão `needs authentication`; só serve para o agente daquela sessão operar D1/Workers direto (o deploy local já funciona).
+- [ ] Dívida: `max_online` está `0` em praticamente todos os dias de `daily_stats` — investigar se o cron grava o pico antes da limpeza de `presence` (o card "Pico online" do dashboard mostra 1 no máximo).
+- NOTA: nunca rodar `wrangler deploy` na raiz do v0.08 — republica o `cartelera-proxy` de produção. O deploy do dashboard é sempre dentro de `../cartelera-stats`.

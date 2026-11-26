@@ -82,12 +82,31 @@
             sessionId = 'fallback-' + Math.random().toString(36).slice(2);
         }
 
+        // Admin token: one-time activation via ?admin=<token> (stored in localStorage,
+        // never shipped in the repo). Sends x-admin-token so the Worker excludes this
+        // browser from both the daily counter and the live online count (covers
+        // dynamic IPs / IPv6 / mobile CGNAT that the IP allowlist cannot).
+        let adminToken = null;
+        try {
+            const params = new URLSearchParams(location.search);
+            const fromUrl = params.get('admin');
+            if (fromUrl) {
+                localStorage.setItem('adminToken', fromUrl);
+                params.delete('admin');
+                const clean = location.pathname + (params.toString() ? '?' + params.toString() : '') + location.hash;
+                history.replaceState(null, '', clean);
+            }
+            adminToken = localStorage.getItem('adminToken');
+        } catch (e) { adminToken = null; }
+
         // Heartbeat + badge update function (single request: the response carries the counts)
         async function updateOnlineStatus() {
             try {
+                const headers = { 'Content-Type': 'application/json' };
+                if (adminToken) headers['x-admin-token'] = adminToken;
                 const res = await fetch(WORKER_BASE + '/heartbeat', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: headers,
                     body: JSON.stringify({ sessionId })
                 });
                 const data = await res.json();

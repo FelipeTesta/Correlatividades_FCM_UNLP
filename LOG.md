@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Infra — `cartelera-stats`, dashboard externo de visitas (2026-11-24)
+
++ **Novo Worker `cartelera-stats`** (pasta `../cartelera-stats`, FORA do repo — não é página do site): leitura-only de `daily_stats`+`presence` (D1 `correlatividades-stats`) e de `visits:<data>` (KV `CARTELERA_SUBS`). Publicado com `wrangler deploy` local → https://cartelera-stats.felipestesta.workers.dev (version `6ac33f6f`).
++ **Motivo:** sessão do agente Cloudflare MCP sem escopo D1 (`cloudflare`/`cloudflare-bindings`/`cloudflare-builds`/`cloudflare-observability` = `needs authentication`); `wrangler whoami` local tem `d1 (write)`, então o deploy não dependia daquela integração.
++ `src/index.js` — `GET /` (dashboard dark com tokens de `APP/variables.css`) + `GET /api/stats?days=N` (`series`, `today{visits,source:kv|d1|none}`, `totals`, `presence`); colunas detectadas por regex (mudança de schema não quebra). `TZ=America/Argentina/Buenos_Aires` (não UTC — com UTC o card "Hoje" fica vazio à noite).
++ **Verificado:** `/` e `/api/stats` 200 com dados reais (113 visitas, 77 dias desde 2026-09-09, 5 hoje via KV); 375/768/1280 px sem overflow, 0 alvos <24px, console limpo; botões 7d/30d/90d/365d refazem fetch (7d → 7 linhas).
++ Docs no projeto externo: `cartelera-stats/README.md` (deploy, contrato da API, `STATS_TOKEN` opcional). **Regra:** nunca rodar `wrangler deploy` na raiz do v0.08 — republicaria o `cartelera-proxy` de produção.
+
 ### Changed
 + `arbol.js` — `getSubjectStatus`: `estados === 'cursando'` → status `'cursando'` (novo); `STATUS_CLASS_MAP` atualizado; 🟡"falta 1" e ⭕"no puede final" tratados (`countMissingPrerequisites` + `isRegularOrCanCursar`).
 + `arbol.js`/`app.js` — nomenclatura dos botões: reset visível quando há estado explícito; `showCursando` inclui listas puede-cursar/puedeFinal/noPuedeFinal/aprobadas/favoritas. `setSubjectState`/`removeSubjectState` não limpam mais key legada (estados único).

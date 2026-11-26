@@ -356,24 +356,31 @@ export default {
             status: 400, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }
           });
         }
-        // Presence lives in D1 (KV free tier allows only 1k writes/day — a 30s/tab
-        // heartbeat exhausted it). Row expires 3 min after the last beat (poll: 60s + grace).
-        try {
-          const expiresAt = Date.now() + 180000;
-          await env.DB.prepare('INSERT INTO presence(session_id, expires_at) VALUES(?, ?) ON CONFLICT(session_id) DO UPDATE SET expires_at = excluded.expires_at')
-            .bind(sessionId, expiresAt).run();
-        } catch (dbe) {
-          console.error('D1 presence upsert error: ' + dbe.message);
-          // Fallback: legacy KV presence (60s TTL) so the badge keeps working
-          await env.CARTELERA_SUBS.put('online:' + sessionId, '1', { expirationTtl: 60 });
-        }
-        // Count unique visitors per DEVICE (IP), not per browser session.
-        // Cross-browser dedup: same IP any browser = 1 count/day.
+        // Admin identification: legacy IP allowlist (fixed IPs) + optional token
+        // (x-admin-token) so dynamic IPs / IPv6 / mobile CGNAT are also excluded.
         const today = todayLocal(); // local day, not UTC
         const clientIp = request.headers.get('cf-connecting-ip') || '';
         const ip = clientIp || ('sess-' + sessionId);
         const ADMIN_IPS = ['192.168.0.27', '190.17.188.134'];
-        const isAdmin = ADMIN_IPS.includes(clientIp);
+        const providedToken = request.headers.get('x-admin-token') || '';
+        const tokenAdmin = !!env.ADMIN_TOKEN && providedToken === env.ADMIN_TOKEN;
+        const isAdmin = ADMIN_IPS.includes(clientIp) || tokenAdmin;
+
+        if (!isAdmin) {
+          // Presence lives in D1 (KV free tier allows only 1k writes/day — a 30s/tab
+          // heartbeat exhausted it). Row expires 3 min after the last beat (poll: 60s + grace).
+          try {
+            const expiresAt = Date.now() + 180000;
+            await env.DB.prepare('INSERT INTO presence(session_id, expires_at) VALUES(?, ?) ON CONFLICT(session_id) DO UPDATE SET expires_at = excluded.expires_at')
+              .bind(sessionId, expiresAt).run();
+          } catch (dbe) {
+            console.error('D1 presence upsert error: ' + dbe.message);
+            // Fallback: legacy KV presence (60s TTL) so the badge keeps working
+            await env.CARTELERA_SUBS.put('online:' + sessionId, '1', { expirationTtl: 60 });
+          }
+        }
+        // Count unique visitors per DEVICE (IP), not per browser session.
+        // Cross-browser dedup: same IP any browser = 1 count/day.
         if (!isAdmin) {
           // Serialize the first-increment per ip+date via Cache API lock (1h TTL).
           // KV read-then-write is not atomic; two concurrent heartbeats would double-count.
