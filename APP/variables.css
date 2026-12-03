@@ -33,4 +33,28 @@
     --danger-text: #f87171;
     --info: #3b82f6;
     --info-text: #60a5fa;
+
+    /* Optativas con estado explícito — tarjetas "promovidas" a la fila obligatoria del árbol (rampa púrpura) */
+    --optativa-aprobada: #d946ef;
+    --optativa-aprobada-text: #f0abfc;
+    --optativa-aprobada-bg: rgba(217, 70, 239, 0.14);
+    --optativa-aprobada-glow: rgba(217, 70, 239, 0.35);
+    --optativa-regularizada: #a855f7;
+    --optativa-regularizada-text: #d8b4fe;
+    --optativa-regularizada-bg: rgba(168, 85, 247, 0.14);
+    --optativa-regularizada-glow: rgba(168, 85, 247, 0.35);
+    --optativa-cursando: #7c3aed;
+    --optativa-cursando-text: #c4b5fd;
+    --optativa-cursando-bg: rgba(124, 58, 237, 0.14);
+    --optativa-cursando-glow: rgba(124, 58, 237, 0.35);
+    /* Gradient stops (darkened variants) para fondo de tarjetas optativas con estado */
+    --optativa-aprobada-start: rgba(60, 15, 70, 1);
+    --optativa-aprobada-mid: rgba(110, 30, 110, 1);
+    --optativa-aprobada-end: rgba(60, 15, 70, 1);
+    --optativa-regularizada-start: rgba(40, 20, 70, 1);
+    --optativa-regularizada-mid: rgba(80, 40, 110, 1);
+    --optativa-regularizada-end: rgba(40, 20, 70, 1);
+    --optativa-cursando-start: rgba(45, 25, 70, 1);
+    --optativa-cursando-mid: rgba(85, 45, 110, 1);
+    --optativa-cursando-end: rgba(45, 25, 70, 1);
 }

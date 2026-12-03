@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Optativa promoción en modo árbol + título/favicon 📚 (2026-12-02)
+
+### Added
++ `APP/variables.css` — nuevos tokens de optativas con estado (rampa púrpura): `--optativa-aprobada` (#d946ef), `--optativa-regularizada` (#a855f7), `--optativa-cursando` (#7c3aed) + variantes `-text`, `-bg`, `-glow` y stops de gradiente. Ningún hex ni `rgba()` suelto en reglas nuevas.
++ `APP/arbol.js` — `initTree()` divide las optativas de cada año en "promovidas" (tienen estado explícito `cursando`/`regularizada`/`aprobada` → van a la fila `.subjects-row.obligatorias`, siempre visibles) y "rest" (sin estado → fila `.subjects-row.optativas` + `.optativa-label`, solo si quedan). `createSubjectNode()` añade la clase `optativa-<estado>` y el tag `<span class="node-optativa-tag">Optativa</span>` en `.node-meta`.
++ `APP/arbol.css` — reglas de estado para optativas promovidas: gradiente + borde lateral del mismo token púrpura + texto de código en `-text`; `glassShine` (6s) solo en `.optativa-aprobada`; `optativa-cursando` gana a `.cursando-active` (mayor especificidad, colocada después) con borde cónico rotante y brillo violeta. Reglas obligatorias sin cambios.
++ `arbol.html` — tag "Libre" movido a la esquina inferior derecha (`right:6px`) para no tapar el tag "Optativa"; leyenda con 3 filas nuevas.
++ Todos los 6 HTML — `<title>` → `UNLP Plan Medicina` (texto, sin emoji); favicon data URI → SVG con emoji 📚 (%F0%9F%93%9A).
+
+### Changed
++ `DESIGN.md` §2 — tabla de paleta con los 6 nuevos tokens optativa (nombre, valor, rol, contraste) y nota visual de la rampa púrpura vs estados obligatorios.
++ `LOG.md` — esta entrada.
+
+
 ### Infra — `cartelera-stats`, dashboard externo de visitas (2026-11-24)
 
 + **Novo Worker `cartelera-stats`** (pasta `../cartelera-stats`, FORA do repo — não é página do site): leitura-only de `daily_stats`+`presence` (D1 `correlatividades-stats`) e de `visits:<data>` (KV `CARTELERA_SUBS`). Publicado com `wrangler deploy` local → https://cartelera-stats.felipestesta.workers.dev (version `6ac33f6f`).

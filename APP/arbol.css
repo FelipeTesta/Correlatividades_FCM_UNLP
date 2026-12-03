@@ -302,12 +302,13 @@
       z-index: 2;
   }
 
-  /* Tag "Libre" en optativas (esquina inferior izquierda)
+  /* Tag "Libre" en optativas (esquina inferior derecha)
      verde = fechas libre en el calendario vigente · naranja = libre histórico sin fechas actuales
-     left = node-border (3px) + padding-left del content (6px) → alineada con el texto del nombre */
+     right = alineado al borde derecho del card, sin tapar el tag "Optativa" de .node-meta */
   .node-libre {
       position: absolute;
-      left: 9px;
+      right: 6px;
+      left: auto;
       bottom: 3px;
       font-size: 8px;
       font-weight: 700;
@@ -1506,7 +1507,85 @@
  /* GLASS SHINE ANIMATION         */
  /* ============================= */
  
- @keyframes glassShine {
+ /* ============================= */
+/* OPTATIVAS CON ESTADO (promovidas a la fila obligatoria) */
+/* Todos los colores vienen de variables.css (ningún hex ni rgba suelto). */
+
+/* Bordes laterales (3px) de las tarjetas optativas promovidas: mismo token púrpura
+   que el fondo de cada card. Se ancla al nodo optativa para ganar a .node-border.status-* */
+.subject-node.optativa-aprobada .node-border { background-color: var(--optativa-aprobada); }
+.subject-node.optativa-regularizada .node-border { background-color: var(--optativa-regularizada); }
+.subject-node.optativa-cursando .node-border { background-color: var(--optativa-cursando); }
+
+/* Fondo de tarjeta: gradiente en tonos del estado */
+.subject-node.optativa-aprobada {
+    background: linear-gradient(100deg, var(--optativa-aprobada-start) 0%, var(--optativa-aprobada-mid) 40%, var(--optativa-aprobada-end) 100%);
+}
+.subject-node.optativa-regularizada {
+    background: linear-gradient(100deg, var(--optativa-regularizada-start) 0%, var(--optativa-regularizada-mid) 40%, var(--optativa-regularizada-end) 100%);
+}
+.subject-node.optativa-cursando {
+    background: linear-gradient(100deg, var(--optativa-cursando-start) 0%, var(--optativa-cursando-mid) 40%, var(--optativa-cursando-end) 100%);
+}
+
+/* Código y contador de dependientes en color del estado */
+.subject-node.optativa-aprobada .node-code,
+.subject-node.optativa-aprobada .node-dependents { color: var(--optativa-aprobada-text); }
+.subject-node.optativa-regularizada .node-code,
+.subject-node.optativa-regularizada .node-dependents { color: var(--optativa-regularizada-text); }
+.subject-node.optativa-cursando .node-code,
+.subject-node.optativa-cursando .node-dependents { color: var(--optativa-cursando-text); }
+
+/* Nombre de la tarjeta en texto claro */
+.subject-node.optativa-aprobada .node-name,
+.subject-node.optativa-regularizada .node-name,
+.subject-node.optativa-cursando .node-name { color: var(--text); }
+
+/* Glass shine (reflexión) solo en la tarjeta APROBADA, igual que la aprobada obligatoria:
+   misma animación glassShine (6s) y patrón de overlay blanco. Regularizada y cursando
+   NO llevan este overlay. */
+.subject-node.optativa-aprobada::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(
+        100deg,
+        rgba(255, 255, 255, 0.15) 0%,
+        rgba(255, 255, 255, 0.08) 30%,
+        transparent 50%
+    );
+    pointer-events: none;
+    border-radius: 6px;
+    animation: glassShine 6s ease-in-out infinite;
+    z-index: 1;
+}
+
+/* Cursando optativa: borde cónico rotante + brillo violeta.
+   Gana a .subject-node.cursando-active: mayor especificidad y se sitúa DESPUÉS.
+   Sin overlay glassShine (solo aprobada lo tiene). */
+.subject-node.cursando-active.optativa-cursando {
+    background: linear-gradient(100deg, var(--optativa-cursando-start) 0%, var(--optativa-cursando-mid) 40%, var(--optativa-cursando-end) 100%);
+    border: 1.5px solid transparent;
+    animation: borderAngleRotate 3s infinite linear;
+    background-clip: padding-box, border-box;
+    background-origin: padding-box, border-box;
+    background-image: 
+        linear-gradient(var(--optativa-cursando-start), var(--optativa-cursando-start)),
+        conic-gradient(from var(--border-angle), #ffffff, var(--optativa-cursando), #ffffff, var(--optativa-cursando), #ffffff);
+    box-shadow: 0 0 8px var(--optativa-cursando-glow);
+}
+.subject-node.cursando-active.optativa-cursando .node-code { color: var(--optativa-cursando-text); }
+.subject-node.cursando-active.optativa-cursando .node-border { background-color: var(--optativa-cursando); }
+
+/* Tag "Optativa" dentro de .node-meta (tarjetas promovidas) */
+.node-optativa-tag {
+    font-size: 9px;
+    color: var(--optativa-text);
+    margin-left: 4px;
+    white-space: nowrap;
+}
+
+@keyframes glassShine {
      0% {
          transform: translateX(-100%) skewX(-15deg);
          opacity: 0;

@@ -137,19 +137,6 @@ function initTree() {
         }
     }
 
-    // Sort subjects by category order within each group
-    var categoryOrder = { 'anual': 1, 'cuatrimestral': 2, 'bimestral': 3, 'optativa': 4 };
-    for (var sy = 1; sy <= 6; sy++) {
-        if (years[sy]) {
-            years[sy].obligatorias.sort(function(a, b) {
-                return (categoryOrder[a.categoria] || 99) - (categoryOrder[b.categoria] || 99);
-            });
-            years[sy].optativas.sort(function(a, b) {
-                return (categoryOrder[a.categoria] || 99) - (categoryOrder[b.categoria] || 99);
-            });
-        }
-    }
-
     // Get content container
     var contentContainer = document.getElementById('treeContent') || document.querySelector('.tree-content');
     if (!contentContainer) return;
@@ -171,18 +158,37 @@ function initTree() {
         header.textContent = 'Año ' + year;
         section.appendChild(header);
 
-        // Obligatorias
-        if (years[year].obligatorias.length > 0) {
+        // Divide las optativas de este año en "promovidas" (tienen estado explícito:
+        // cursando/regularizada/aprobada → van a la fila obligatoria, siempre visibles)
+        // y "rest" (sin estado → fila optativa, sujeta al toggle "Ver optativas").
+        var optativasYear = years[year].optativas;
+        var optPromoted = [];
+        var optRest = [];
+        for (var o = 0; o < optativasYear.length; o++) {
+            var st = window.estados && window.estados[optativasYear[o].codigo];
+            if (st === 'cursando' || st === 'regularizada' || st === 'aprobada') {
+                optPromoted.push(optativasYear[o]);
+            } else {
+                optRest.push(optativasYear[o]);
+            }
+        }
+
+        // Obligatorias + optativas promovidas (misma fila, siempre visibles).
+        // Se ordenan juntas por estado → dependientes → categoría → orden original.
+        var hasObr = years[year].obligatorias.length > 0 || optPromoted.length > 0;
+        if (hasObr) {
             var obrRow = document.createElement('div');
             obrRow.className = 'subjects-row obligatorias';
-            for (var j = 0; j < years[year].obligatorias.length; j++) {
-                obrRow.appendChild(createSubjectNode(years[year].obligatorias[j]));
+            var obrGroup = years[year].obligatorias.concat(optPromoted);
+            obrGroup.sort(sortSubjects);
+            for (var j = 0; j < obrGroup.length; j++) {
+                obrRow.appendChild(createSubjectNode(obrGroup[j]));
             }
             section.appendChild(obrRow);
         }
 
-        // Optativas
-        if (years[year].optativas.length > 0) {
+        // Optativas sin estado: fila + etiqueta solo si quedan optativas sin promover
+        if (optRest.length > 0) {
             var optLabel = document.createElement('div');
             optLabel.className = 'optativa-label';
             optLabel.textContent = 'Optativa';
@@ -190,8 +196,9 @@ function initTree() {
 
             var optRow = document.createElement('div');
             optRow.className = 'subjects-row optativas';
-            for (var k = 0; k < years[year].optativas.length; k++) {
-                optRow.appendChild(createSubjectNode(years[year].optativas[k]));
+            optRest.sort(sortSubjects);
+            for (var k = 0; k < optRest.length; k++) {
+                optRow.appendChild(createSubjectNode(optRest[k]));
             }
             // If optativas toggle is unchecked, hide this row and label by default
             if (!document.getElementById('toggleOptativas').checked) {
@@ -230,6 +237,10 @@ function createSubjectNode(m) {
     var node = document.createElement('div');
     var status = getSubjectStatus(m.codigo);
     node.className = 'subject-node ' + (STATUS_CLASS_MAP[status] || 'status-no-puede-cursar');
+    // Optativa con estado explícito: clase de color propia (aprobada=cúrpura-magenta, regularizada=purple, cursando=violeta)
+    if (m.categoria === 'optativa' && (status === 'aprobada' || status === 'regularizada' || status === 'cursando')) {
+        node.classList.add('optativa-' + status);
+    }
     node.id = 'tree-node-' + m.codigo;
     node.dataset.status = status;
     node.dataset.codigo = m.codigo;
@@ -307,6 +318,15 @@ function createSubjectNode(m) {
         catSpan.className = 'node-category';
         catSpan.textContent = catText.charAt(0).toUpperCase() + catText.slice(1);
         metaDiv.appendChild(catSpan);
+    }
+
+    // Marcador "Optativa" en tarjetas promovidas (estado explícito) para que el
+    // usuario siga viendo que es una optativa aunque viva en la fila obligatoria.
+    if (m.categoria === 'optativa' && (status === 'aprobada' || status === 'regularizada' || status === 'cursando')) {
+        var optTag = document.createElement('span');
+        optTag.className = 'node-optativa-tag';
+        optTag.textContent = 'Optativa';
+        metaDiv.appendChild(optTag);
     }
 
     content.appendChild(metaDiv);
@@ -447,6 +467,49 @@ function countDependents(codigo) {
         }
     }
     return count;
+}
+
+// Rangos de estado para ordenar las tarjetas de cada fila (izquierda → derecha).
+// Menor rango = mayor prioridad (primero las aprobadas, etc.).
+var STATE_RANK = {
+    aprobada: 0,
+    regularizada: 1,
+    cursando: 2,
+    'puede-cursar': 3,
+    'optativa-puede-cursar': 3,
+    'no-puede-cursar': 4, // se refina con el 🟡 "falta 1" más abajo
+    'optativa-no-puede-cursar': 4 // se refina con el 🟡 "falta 1" más abajo
+};
+
+// Rango de estado de una materia para el orden de fila.
+// El 🟡 "falta 1" (exactamente 1 prerrequisito faltante en no-puede-cursar)
+// se sitúa entre "puede cursar" y el resto de "no puede cursar".
+function subjectStateRank(m) {
+    var st = getSubjectStatus(m.codigo);
+    if (st === 'no-puede-cursar' || st === 'optativa-no-puede-cursar') {
+        return countMissingPrerequisites(m.codigo) === 1 ? 4 : 5;
+    }
+    return STATE_RANK[st] !== undefined ? STATE_RANK[st] : 99;
+}
+
+// Orden estable de una fila de tarjetas (aplica a ambas filas: obligatorias y optativas):
+// 1) estado (rango ascendente: aprobada, regularizada, cursando, puede cursar,
+//    🟡 falta 1, no puede cursar)
+// 2) número de correlativas (dependientes) mayor → menor
+// 3) categoría (anual > cuatrimestral > bimestral > optativa)
+// 4) orden original de datos (estable: Array.sort es estable en ES2019+)
+function sortSubjects(a, b) {
+    var categoryOrder = { 'anual': 1, 'cuatrimestral': 2, 'bimestral': 3, 'optativa': 4 };
+    var ra = subjectStateRank(a);
+    var rb = subjectStateRank(b);
+    if (ra !== rb) return ra - rb;
+    var da = countDependents(a.codigo);
+    var db = countDependents(b.codigo);
+    if (da !== db) return db - da; // descendente: más correlativas primero
+    var ca = categoryOrder[a.categoria] || 99;
+    var cb = categoryOrder[b.categoria] || 99;
+    if (ca !== cb) return ca - cb;
+    return 0; // estable: conserva el orden original de datos
 }
 
 // ===============================
@@ -621,8 +684,15 @@ function applyCursandoEffects() {
 }
 
 function updateTree() {
+    // Captura posiciones antes del rebuild para la animación FLIP
+    var oldRects = captureNodeRects();
+
     var prevSelected = selectedNode;
     initTree();
+
+    // Animación FLIP: tarjetas se mueven a su nueva posición tras el cambio de estado
+    runFlip(oldRects);
+
     if (prevSelected) {
         var restoreFn = function() { selectNode(prevSelected); };
         if (typeof requestAnimationFrame === 'function') {
@@ -631,6 +701,64 @@ function updateTree() {
             setTimeout(restoreFn, 150);
         }
     }
+}
+
+// ─── FLIP repositioning animation ─────────────────────────────────────
+// Captura las posiciones de las tarjetas antes del rebuild y las anima a su
+// nueva posición cuando el estado cambia (setSubjectState / removeSubjectState).
+// La primera carga no anima porque no hay posiciones previas.
+function captureNodeRects() {
+    var rects = {};
+    var nodes = document.querySelectorAll('.subject-node');
+    for (var i = 0; i < nodes.length; i++) {
+        var node = nodes[i];
+        var codigo = node.dataset.codigo;
+        var r = node.getBoundingClientRect();
+        rects[codigo] = { left: r.left, top: r.top };
+    }
+    return rects;
+}
+
+function runFlip(oldRects) {
+    var svg = document.getElementById('treeSvg');
+    if (svg) svg.style.opacity = '0';
+
+    var nodes = document.querySelectorAll('.subject-node');
+    var anims = [];
+
+    for (var i = 0; i < nodes.length; i++) {
+        var node = nodes[i];
+        var codigo = node.dataset.codigo;
+        var old = oldRects[codigo];
+
+        if (!old) {
+            // Tarjeta sin posición previa: fade + slide-in
+            var anim = node.animate([
+                { opacity: 0, transform: 'translateY(6px)' },
+                { opacity: 1, transform: 'none' }
+            ], { duration: 220, easing: 'ease-out' });
+            anims.push(anim);
+            continue;
+        }
+
+        var r = node.getBoundingClientRect();
+        var dx = old.left - r.left;
+        var dy = old.top - r.top;
+
+        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+            var anim = node.animate([
+                { transform: 'translate(' + dx + 'px, ' + dy + 'px)' },
+                { transform: 'translate(0, 0)' }
+            ], { duration: 280, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+            anims.push(anim);
+        }
+    }
+
+    Promise.allSettled(anims.map(function (a) { return a.finished; })).then(function () {
+        if (svg) svg.style.opacity = '1';
+        updateSvgDimensions();
+        drawConnections();
+    });
 }
 
 // ===============================

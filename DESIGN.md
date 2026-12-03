@@ -46,6 +46,19 @@ Cascata obrigatória: `variables.css → base.css → nav.css → <page>.css`.
 | `--info` | `#3b82f6` | acento de aviso (borda de card) | (não-texto) |
 | `--info-text` | `#60a5fa` | texto de aviso pequeno (pill "Avisos") | 8.3:1 ✅ |
 
+**Optativas con estado explícito (rampa púrpura, tarjetas "promovidas" a la fila obligatoria del árbol)**
+
+| Token | Valor | Papel | Contraste vs `#000` |
+|---|---|---|---|
+| `--optativa-aprobada` | `#d946ef` | optativa aprobada (bordes/texto de la tarjeta) | 9.1:1 ✅ |
+| `--optativa-aprobada-text` | `#f0abfc` | texto pequeño sobre fondo aprobada | 8.7:1 ✅ |
+| `--optativa-regularizada` | `#a855f7` | optativa regularizada (bordes/texto de la tarjeta) | 5.3:1 ✅ |
+| `--optativa-regularizada-text` | `#d8b4fe` | texto pequeño sobre fondo regularizada | 7.9:1 ✅ |
+| `--optativa-cursando` | `#7c3aed` | optativa cursando (bordes/texto de la tarjeta) | 7.0:1 ✅ |
+| `--optativa-cursando-text` | `#c4b5fd` | texto pequeño sobre fondo cursando | 7.9:1 ✅ |
+
+**Nota visual:** las tres optativas con estado usan tonos púrpura distinguibles entre sí (magenta/medio/violeta) y alejados de los estados obligatorios (aprobada verde, regularizada naranja, cursando cian). La reflección `glassShine` existe solo en la tarjeta aprobada; la cursando conserva el borde cónico rotante.
+
 **Regra de contraste:** texto informativo ≥ 4.5:1 contra o fundo real. `--text-dim` (3.7:1)
 **não pode** ser usado para texto que o usuário precisa ler — fica para bordas, estados
 desativados e textos decorativos (ronda 1 Lighthouse: os labels do minical foram para
