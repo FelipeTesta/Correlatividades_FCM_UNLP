@@ -302,6 +302,19 @@ function createSubjectNode(m) {
         metaDiv.appendChild(depSpan);
     }
 
+    // Marcador "Optativa" al INICIO de .node-meta (tarjetas promovidas), antes del código,
+    // para que nunca llegue a la esquina inferior derecha donde vive el tag "Libre"
+    // (evita colapso en móvil y en cualquier ancho). Color del estado para contraste ≥ 4.5:1.
+    if (m.categoria === 'optativa' && (status === 'aprobada' || status === 'regularizada' || status === 'cursando')) {
+        var optTag = document.createElement('span');
+        optTag.className = 'node-optativa-tag';
+        optTag.textContent = 'Optativa';
+        optTag.style.color = status === 'aprobada' ? 'var(--optativa-aprobada-text)'
+            : status === 'regularizada' ? 'var(--optativa-regularizada-text)'
+            : 'var(--optativa-cursando-text)';
+        metaDiv.appendChild(optTag);
+    }
+
     var codeSpan = document.createElement('span');
     codeSpan.className = 'node-code';
     codeSpan.textContent = m.codigo;
@@ -318,15 +331,6 @@ function createSubjectNode(m) {
         catSpan.className = 'node-category';
         catSpan.textContent = catText.charAt(0).toUpperCase() + catText.slice(1);
         metaDiv.appendChild(catSpan);
-    }
-
-    // Marcador "Optativa" en tarjetas promovidas (estado explícito) para que el
-    // usuario siga viendo que es una optativa aunque viva en la fila obligatoria.
-    if (m.categoria === 'optativa' && (status === 'aprobada' || status === 'regularizada' || status === 'cursando')) {
-        var optTag = document.createElement('span');
-        optTag.className = 'node-optativa-tag';
-        optTag.textContent = 'Optativa';
-        metaDiv.appendChild(optTag);
     }
 
     content.appendChild(metaDiv);
@@ -690,8 +694,14 @@ function updateTree() {
     var prevSelected = selectedNode;
     initTree();
 
-    // Animación FLIP: tarjetas se mueven a su nueva posición tras el cambio de estado
-    runFlip(oldRects);
+    // Animación FLIP: tarjetas se mueven a su nueva posición tras el cambio de estado.
+    // Se envuelve en try/catch propio para que un fallo en la animación nunca
+    // impida restaurar la selección previa.
+    try {
+        runFlip(oldRects);
+    } catch (e) {
+        // Degradación silenciosa: las tarjetas saltan a su nueva posición sin animar.
+    }
 
     if (prevSelected) {
         var restoreFn = function() { selectNode(prevSelected); };
@@ -720,11 +730,15 @@ function captureNodeRects() {
 }
 
 function runFlip(oldRects) {
-    var svg = document.getElementById('treeSvg');
-    if (svg) svg.style.opacity = '0';
+    // Compatibilidad P0-A: si el motor no tiene WAAPI (element.animate), no hay
+    // animación y no se toca el SVG en absoluto.
+    var hasWaapi = typeof Element !== 'undefined' && typeof Element.prototype.animate === 'function';
+    if (!hasWaapi) return;
 
+    var svg = document.getElementById('treeSvg');
     var nodes = document.querySelectorAll('.subject-node');
     var anims = [];
+    var willAnimate = false;
 
     for (var i = 0; i < nodes.length; i++) {
         var node = nodes[i];
@@ -732,12 +746,12 @@ function runFlip(oldRects) {
         var old = oldRects[codigo];
 
         if (!old) {
-            // Tarjeta sin posición previa: fade + slide-in
             var anim = node.animate([
                 { opacity: 0, transform: 'translateY(6px)' },
                 { opacity: 1, transform: 'none' }
             ], { duration: 220, easing: 'ease-out' });
             anims.push(anim);
+            willAnimate = true;
             continue;
         }
 
@@ -751,10 +765,24 @@ function runFlip(oldRects) {
                 { transform: 'translate(0, 0)' }
             ], { duration: 280, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
             anims.push(anim);
+            willAnimate = true;
         }
     }
 
-    Promise.allSettled(anims.map(function (a) { return a.finished; })).then(function () {
+    // Solo ocultar el SVG si realmente hay animaciones en curso.
+    if (svg && willAnimate) svg.style.opacity = '0';
+
+    // Compatibilidad P0-B: Promise.all + .catch en lugar de Promise.allSettled
+    // (soporte universal). Se restaura el SVG y se redibujan los conectores
+    // tanto si todas las promesas resuelven como si alguna falla.
+    Promise.all(anims.map(function (a) {
+        return a.finished.catch(function () { return null; });
+    })).then(function () {
+        if (svg) svg.style.opacity = '1';
+        updateSvgDimensions();
+        drawConnections();
+    }, function () {
+        // Cualquier error de promesa: seguir restaurando el SVG y los conectores.
         if (svg) svg.style.opacity = '1';
         updateSvgDimensions();
         drawConnections();

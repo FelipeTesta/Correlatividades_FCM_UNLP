@@ -747,6 +747,7 @@
      left: 0;
      z-index: 1;
      pointer-events: none;
+     transition: opacity .15s ease;
  }
  
  .tree-svg path {
@@ -1482,6 +1483,11 @@
          conic-gradient(from var(--border-angle), #ffffff, var(--cursando), #ffffff, var(--cursando), #ffffff);
      box-shadow: 0 0 8px rgba(34, 211, 238, 0.4);
  }
+ /* Fallback para motores antiguos sin @property: --border-angle se resuelve a 0deg
+    y la conic-gradient sigue renderizando (estática). */
+ .subject-node.cursando-active {
+     --border-angle: 0deg;
+ }
  .subject-node.cursando-active .node-code {
      color: var(--cursando);
  }
@@ -1577,10 +1583,10 @@
 .subject-node.cursando-active.optativa-cursando .node-code { color: var(--optativa-cursando-text); }
 .subject-node.cursando-active.optativa-cursando .node-border { background-color: var(--optativa-cursando); }
 
-/* Tag "Optativa" dentro de .node-meta (tarjetas promovidas) */
+/* Tag "Optativa" dentro de .node-meta (tarjetas promovidas)
+   El color se asigna por estado en JS (--optativa-*-text) para contraste ≥ 4.5:1. */
 .node-optativa-tag {
     font-size: 9px;
-    color: var(--optativa-text);
     margin-left: 4px;
     white-space: nowrap;
 }

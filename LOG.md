@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 + `APP/arbol.css` — reglas de estado para optativas promovidas: gradiente + borde lateral del mismo token púrpura + texto de código en `-text`; `glassShine` (6s) solo en `.optativa-aprobada`; `optativa-cursando` gana a `.cursando-active` (mayor especificidad, colocada después) con borde cónico rotante y brillo violeta. Reglas obligatorias sin cambios.
 + `arbol.html` — tag "Libre" movido a la esquina inferior derecha (`right:6px`) para no tapar el tag "Optativa"; leyenda con 3 filas nuevas.
 + Todos los 6 HTML — `<title>` → `UNLP Plan Medicina` (texto, sin emoji); favicon data URI → SVG con emoji 📚 (%F0%9F%93%9A).
++ `APP/arbol.js` — animación de reposicionamiento FLIP (`captureNodeRects`/`runFlip` dentro de `updateTree`): al cambiar el estado de una matéria (✅/🟧/🟦/🔄) la tarjeta se desliza de su posición anterior a la nueva y las vecinas se corren para abrir el hueco (Web Animations API, `translate` solo, 280ms `cubic-bezier(0.2,0,0,1)`); las tarjetas nuevas entran con fade+slide (220ms); el SVG de conexiones se desvanece mientras se mueven y se redibuja al terminar. Primera carga sin animar.
++ `APP/arbol.css` — `.tree-svg` con `transition: opacity .15s ease` para ocultar conexiones durante el FLIP.
++ Corrección defecto 1 (solapamiento móvil): el tag "Optativa" (`.node-optativa-tag`) se inserta ahora al INICIO de `.node-meta` (antes del código) para que nunca coincida con el tag "Libre" (esquina inferior derecha) en ningún ancho de pantalla.
++ Corrección defecto 2 (contraste): `.node-optativa-tag` deja de usar `--optativa-text` (#c084fc, < 4.5:1) y usa el color de texto del estado (`--optativa-aprobada-text` / `--optativa-regularizada-text` / `--optativa-cursando-text`), asignado vía `style.color` en JS; contraste ≥ 4.5:1 en las tres combinaciones.
 
 ### Changed
 + `DESIGN.md` §2 — tabla de paleta con los 6 nuevos tokens optativa (nombre, valor, rol, contraste) y nota visual de la rampa púrpura vs estados obligatorios.
