@@ -22,7 +22,7 @@ body {
     background-color: var(--bg);
     color: var(--text);
     color-scheme: dark;
-    padding-top: 48px;
+    padding-top: 30px;
 }
 
 /* ---- Type scale normalization (DESIGN.md §3) ----
