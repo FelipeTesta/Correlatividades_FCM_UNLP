@@ -68,9 +68,10 @@
         badge.setAttribute('aria-label', 'Online visitors');
         
         // Insert badge at the end of the navbar (right side)
-        // Shows filtered counts (your IPs are already excluded by x-admin-token on the worker)
+        // Hidden by default; only shown for admin IPs (worker returns isAdmin)
         const navEl = container.querySelector('.app-navbar');
         if (navEl) navEl.appendChild(badge);
+        badge.style.display = 'none';
 
         // Generate or reuse session ID
         let sessionId;
