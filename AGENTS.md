@@ -21,7 +21,7 @@ Guide for AI agents to understand the project's structure, conventions, and arch
 
 ```
 Root (HTML entry points + infra):
-  *.html              — index, arbol, cartelera, vacunas, extension, universidades
+  *.html              — index, arbol, cartelera, vacunas, extension, universidades, sobre
   version.json        — Deploy version (git hash + timestamp; bumped by deploy.ps1)
   worker.js (1082L)   — Cloudflare Worker: cartelera proxy + email + cron reminders
   wrangler.toml       — Worker config

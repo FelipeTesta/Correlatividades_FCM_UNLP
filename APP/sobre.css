@@ -1,0 +1,156 @@
+/* ============================================ */
+/* SOBRE PAGE — centered column + cards         */
+/* Loaded AFTER nav.css                         */
+/* ============================================ */
+
+.sobre-main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding-top: 12px;
+}
+
+.sobre-logo {
+    display: block;
+    width: 128px;
+    height: 128px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--border-strong);
+    background: var(--bg-elevated);
+    margin: 0 auto 16px;
+}
+
+.sobre-section {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 14px 0 20px;
+}
+
+.sobre-section h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+}
+
+.sobre-section p {
+    margin: 8px 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
+}
+
+.sobre-hero {
+    text-align: center;
+}
+
+.sobre-hero h2 {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.sobre-hero p {
+    font-size: 16px;
+    color: var(--text);
+}
+
+a {
+    color: var(--cursando);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+a:hover,
+a:focus-visible {
+    color: var(--optativa-aprobada-text, #f0abfc);
+    border-bottom-color: currentColor;
+}
+
+.sobre-project h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.sobre-video {
+    position: relative;
+    width: 80%; /* ~20% menor que el ancho completo de la columna */
+    aspect-ratio: 16 / 9;
+    margin: 12px auto 6px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+}
+
+.sobre-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.sobre-video-play {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: var(--bg-card);
+    cursor: pointer;
+}
+
+.sobre-video-thumb {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sobre-video-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 36px;
+    line-height: 1;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 50%;
+    padding: 20px 24px 20px 28px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+}
+
+.sobre-video-play:hover .sobre-video-play-btn,
+.sobre-video-play:focus-visible .sobre-video-play-btn {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.sobre-video-link {
+    font-size: 13px;
+    margin: 4px 0 0;
+}
+
+@media (max-width: 480px) {
+    .sobre-section {
+        padding: 14px;
+        margin: 12px 0 16px;
+    }
+
+    .sobre-section p {
+        font-size: 13px;
+    }
+
+    .sobre-hero p {
+        font-size: 14px;
+    }
+}

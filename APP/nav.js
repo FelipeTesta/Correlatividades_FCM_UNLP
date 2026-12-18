@@ -1,5 +1,5 @@
 // ============================================
-// APP NAVBAR - shared across 4 pages
+// APP NAVBAR - shared across pages
 // Renders navbar into <div id="appNavbar"></div>
 // Auto-detects current page to highlight active link
 // ============================================
@@ -15,7 +15,8 @@
         { href: 'arbol.html',     label: 'Árbol',       icon: '🌳', match: /^arbol\.html$/ },
         { href: 'cartelera.html', label: 'Cartelera',   icon: '📋', match: /^cartelera\.html$/ },
         { href: 'extension.html', label: 'Extensión',   icon: '📚', match: /^extension\.html$/ },
-        { href: 'vacunas.html',   label: 'Vacunas',     icon: '🛡️', match: /^vacunas\.html$/ }
+        { href: 'vacunas.html',   label: 'Vacunas',     icon: '🛡️', match: /^vacunas\.html$/ },
+        { href: 'sobre.html',     label: 'Sobre',       icon: 'ℹ️', match: /^sobre\.html$/ }
     ];
 
     // Detect current page
