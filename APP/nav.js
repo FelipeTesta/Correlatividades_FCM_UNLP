@@ -68,14 +68,9 @@
         badge.setAttribute('aria-label', 'Online visitors');
         
         // Insert badge at the end of the navbar (right side)
-        // Only show when admin token is present (filtered by x-admin-token header)
+        // Shows filtered counts (your IPs are already excluded by x-admin-token on the worker)
         const navEl = container.querySelector('.app-navbar');
         if (navEl) navEl.appendChild(badge);
-
-        // Hide badge initially until we confirm admin token (filtered response)
-        if (!adminToken) {
-            badge.style.display = 'none';
-        }
 
         // Generate or reuse session ID
         let sessionId;
@@ -117,22 +112,20 @@
                     body: JSON.stringify({ sessionId })
                 });
                 if (!res.ok) {
-                    if (badge.style.display !== 'none') badge.style.display = 'block';
-                    badge.textContent = '🟢 …';
+                    badge.style.display = 'none';
                     return;
                 }
                 const data = await res.json();
-                if (adminToken) {
+                // Show badge only if worker indicates this IP is in admin allowlist
+                // (or if adminToken was explicitly provided via URL)
+                if (data.isAdmin || adminToken) {
                     badge.style.display = 'block';
                     badge.textContent = '🟢 ' + (data.online || 0) + '/' + (data.visits || 0);
                 } else {
                     badge.style.display = 'none';
                 }
             } catch (e) {
-                if (badge.style.display !== 'none') {
-                    badge.style.display = 'block';
-                    badge.textContent = '🟢 …';
-                }
+                badge.style.display = 'none';
             }
         }
 

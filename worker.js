@@ -405,7 +405,7 @@ export default {
         }
         // Counts come from the shared 60s memo — no per-tab KV list/read
         const counts = await getCounts(env);
-        return new Response(JSON.stringify({ ok: true, online: counts.online, visits: counts.visits }), {
+        return new Response(JSON.stringify({ ok: true, online: counts.online, visits: counts.visits, isAdmin }), {
           headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }
         });
       } catch (e) {
