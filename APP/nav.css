@@ -181,7 +181,7 @@
     justify-content: center;
     gap: 3px;
     margin-left: auto;
-    padding: 2px 8px;
+    padding: 0 8px;
     font-size: 11px !important;
     line-height: 1 !important;
     color: var(--text-muted);
@@ -189,7 +189,7 @@
     border: 1px solid var(--border);
     border-radius: 10px;
     white-space: nowrap;
-    min-height: 24px;
+    min-height: 30px;
     font-variant-numeric: tabular-nums;
     vertical-align: middle;
 }
