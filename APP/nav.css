@@ -178,11 +178,12 @@
 .navbar-online-badge {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 3px;
     margin-left: auto;
     padding: 2px 8px;
     font-size: 11px !important;
-    line-height: 1.2 !important;
+    line-height: 1 !important;
     color: var(--text-muted);
     background: transparent;
     border: 1px solid var(--border);
@@ -190,6 +191,7 @@
     white-space: nowrap;
     min-height: 24px;
     font-variant-numeric: tabular-nums;
+    vertical-align: middle;
 }
 
 
