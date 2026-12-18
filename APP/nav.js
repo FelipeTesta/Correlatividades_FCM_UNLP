@@ -68,8 +68,14 @@
         badge.setAttribute('aria-label', 'Online visitors');
         
         // Insert badge at the end of the navbar (right side)
+        // Only show when admin token is present (filtered by x-admin-token header)
         const navEl = container.querySelector('.app-navbar');
         if (navEl) navEl.appendChild(badge);
+
+        // Hide badge initially until we confirm admin token (filtered response)
+        if (!adminToken) {
+            badge.style.display = 'none';
+        }
 
         // Generate or reuse session ID
         let sessionId;
@@ -110,10 +116,23 @@
                     headers: headers,
                     body: JSON.stringify({ sessionId })
                 });
+                if (!res.ok) {
+                    if (badge.style.display !== 'none') badge.style.display = 'block';
+                    badge.textContent = '🟢 …';
+                    return;
+                }
                 const data = await res.json();
-                badge.textContent = '🟢 ' + (data.online || 0) + '/' + (data.visits || 0);
+                if (adminToken) {
+                    badge.style.display = 'block';
+                    badge.textContent = '🟢 ' + (data.online || 0) + '/' + (data.visits || 0);
+                } else {
+                    badge.style.display = 'none';
+                }
             } catch (e) {
-                badge.textContent = '🟢 …';
+                if (badge.style.display !== 'none') {
+                    badge.style.display = 'block';
+                    badge.textContent = '🟢 …';
+                }
             }
         }
 

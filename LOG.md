@@ -10,9 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Página "Sobre" (2026-12-18)
 
 ### Added
-+ `sobre.html` — nueva página "Sobre": proyecto hecho y mantenido con IAs gratis (open-source); contacto (telegram @Ftesta1) y canal de telegram; sección "Otros proyectos" con TumatraPDF (github.com/FelipeTesta/TumatraPDF) y video de presentación embeido (YouTube 1lx40vES_sk); logo circular (`public/m3d logo.jpg`) antes de los textos.
++ `sobre.html` — nueva página "Sobre": proyecto hecho y mantenido con IAs gratis (open-source); contacto (telegram @Ftesta1) y canal de telegram; sección "Otros proyectos" con TumatraPDF (github.com/FelipeTesta/TumatraPDF) y video de presentación enbeido (YouTube 1lx40vES_sk); logo circular (`public/m3d logo.jpg`) antes de los textos.
 + `APP/sobre.css` — estilos de la página (columna centrada, tarjetas, video 16:9 responsive).
 + `APP/nav.js` — link "ℹ️ Sobre" en el navbar compartido.
++ Badge visitantes oculto por defecto — solo se muestra el número de visitas con `?admin=TOKEN` en la URL (el header `x-admin-token` filtra el admin del reporte).
 
 ### Optativa promoción en modo árbol + título/favicon 📚 (2026-12-02)
 
