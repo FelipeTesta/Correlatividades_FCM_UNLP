@@ -1965,34 +1965,33 @@ function openSubscribeModal() {
   p.style.cssText = "font-size:13px;color:#999;margin:0 0 12px 0";
   content.appendChild(p);
 
-  // --- Tabs ---
-  var tabBar = document.createElement("div");
-  tabBar.className = "subscribe-tab-bar";
+  // --- Two columns: Obligatorias | Optativas (single field, no tabs) ---
+  var columns = document.createElement("div");
+  columns.className = "subscribe-columns";
 
-  var tabOblig = document.createElement("button");
-  tabOblig.className = "subscribe-tab active";
-  tabOblig.textContent = "Obligatorias";
-  tabOblig.setAttribute("data-tab", "obligatorias");
-  tabBar.appendChild(tabOblig);
+  var colOblig = document.createElement("div");
+  colOblig.className = "subscribe-column";
+  var headOblig = document.createElement("div");
+  headOblig.className = "subscribe-column-header";
+  headOblig.textContent = "Obligatorias";
+  colOblig.appendChild(headOblig);
+  var listOblig = document.createElement("div");
+  listOblig.className = "subscribe-column-list";
+  colOblig.appendChild(listOblig);
+  columns.appendChild(colOblig);
 
-  var tabOpt = document.createElement("button");
-  tabOpt.className = "subscribe-tab";
-  tabOpt.textContent = "Optativas";
-  tabOpt.setAttribute("data-tab", "optativas");
-  tabBar.appendChild(tabOpt);
-  content.appendChild(tabBar);
+  var colOpt = document.createElement("div");
+  colOpt.className = "subscribe-column";
+  var headOpt = document.createElement("div");
+  headOpt.className = "subscribe-column-header";
+  headOpt.textContent = "Optativas";
+  colOpt.appendChild(headOpt);
+  var listOpt = document.createElement("div");
+  listOpt.className = "subscribe-column-list";
+  colOpt.appendChild(listOpt);
+  columns.appendChild(colOpt);
 
-  // --- Tab content containers ---
-  var bodyOblig = document.createElement("div");
-  bodyOblig.className = "modal-body subscribe-tab-content";
-  bodyOblig.setAttribute("data-tab-content", "obligatorias");
-  content.appendChild(bodyOblig);
-
-  var bodyOpt = document.createElement("div");
-  bodyOpt.className = "modal-body subscribe-tab-content";
-  bodyOpt.style.display = "none";
-  bodyOpt.setAttribute("data-tab-content", "optativas");
-  content.appendChild(bodyOpt);
+  content.appendChild(columns);
 
   // Render subjects grouped by year with dividers
   function renderSubjectGroup(list, container) {
@@ -2018,31 +2017,21 @@ function openSubscribeModal() {
 
       label.appendChild(checkbox);
       label.appendChild(document.createTextNode(" " + subj.name));
-      var catedraSpan = document.createElement("span");
-      catedraSpan.className = "subscribe-catedra-name";
-      catedraSpan.textContent = subj.catedraName;
-      label.appendChild(catedraSpan);
+      // Hide the secondary name when it just repeats the subject name
+      // (e.g. "Biología" + cátedra "Biología" would render it twice)
+      if (normalizeCatedraName(subj.catedraName) !== normalizeCatedraName(subj.name)) {
+        var catedraSpan = document.createElement("span");
+        catedraSpan.className = "subscribe-catedra-name";
+        catedraSpan.textContent = subj.catedraName;
+        label.appendChild(catedraSpan);
+      }
 
       container.appendChild(label);
     });
   }
 
-  renderSubjectGroup(obligatorias, bodyOblig);
-  renderSubjectGroup(optativas, bodyOpt);
-
-  // Tab switching logic
-  tabOblig.addEventListener("click", function() {
-    tabOblig.classList.add("active");
-    tabOpt.classList.remove("active");
-    bodyOblig.style.display = "";
-    bodyOpt.style.display = "none";
-  });
-  tabOpt.addEventListener("click", function() {
-    tabOpt.classList.add("active");
-    tabOblig.classList.remove("active");
-    bodyOblig.style.display = "none";
-    bodyOpt.style.display = "";
-  });
+  renderSubjectGroup(obligatorias, listOblig);
+  renderSubjectGroup(optativas, listOpt);
 
   var buttons = document.createElement("div");
   buttons.className = "modal-buttons";
@@ -2060,6 +2049,17 @@ function openSubscribeModal() {
     resolveAndFetch();
   });
   buttons.appendChild(saveBtn);
+
+  var resetBtn = document.createElement("button");
+  resetBtn.className = "btn-reset";
+  resetBtn.textContent = "↺ Resetear";
+  resetBtn.title = "Desmarcar todas las materias";
+  resetBtn.addEventListener("click", function () {
+    content.querySelectorAll(".subscribe-subject-checkbox").forEach(function (cb) {
+      cb.checked = false;
+    });
+  });
+  buttons.appendChild(resetBtn);
 
   var cancelBtn = document.createElement("button");
   cancelBtn.className = "btn-cancel";

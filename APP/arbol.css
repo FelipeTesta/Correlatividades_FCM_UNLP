@@ -167,7 +167,7 @@
  }
  
  /* ============================= */
- /* MODO ÃRBOL - CORRELATIVIDADES */
+ /* MODO ÁRBOL - CORRELATIVIDADES */
  /* DEEP BLACK THEME             */
  /* ============================= */
  
@@ -273,11 +273,11 @@
   }
 
   /* ============================= */
-  /* MINI CALENDARIO â€” estilos compartidos en base.css (componente usado en
-     arbol.html + index.html). AquÃ­ solo queda lo especÃ­fico del Ã¡rbol. */
+  /* MINI CALENDARIO — estilos compartidos en base.css (componente usado en
+     arbol.html + index.html). Aquí solo queda lo específico del árbol. */
   /* ============================= */
 
-  /* Ãrbol: inline transparente dentro del tree-top-bar */
+  /* Árbol: inline transparente dentro del tree-top-bar */
   .tree-minical {
       background-color: transparent;
       border: none;
@@ -286,7 +286,7 @@
       margin: 0;
   }
 
-  /* Sticker "InscripciÃ³n" en nodos puede cursar */
+  /* Sticker "Inscripción" en nodos puede cursar */
   .node-inscripcion {
       position: absolute;
       right: 3px;
@@ -303,7 +303,7 @@
   }
 
   /* Tag "Libre" en optativas (esquina inferior derecha)
-     verde = fechas libre en el calendario vigente Â· naranja = libre histÃ³rico sin fechas actuales
+     verde = fechas libre en el calendario vigente · naranja = libre histórico sin fechas actuales
      right = alineado al borde derecho del card, sin tapar el tag "Optativa" de .node-meta */
   .node-libre {
       position: absolute;
@@ -326,9 +326,9 @@
   }
 
   /* PC: al hacer hover/seleccionar el card crecen los botones (max-height 30px)
-     â†’ margen inferior extra para que los stickers no los cubra.
+     → margen inferior extra para que los stickers no los cubra.
      El padding va en .node-content (no en el card) para que el flex-stretch
-     del .node-border crezca junto â€” padding del card no estira el border. */
+     del .node-border crezca junto — padding del card no estira el border. */
   @media (hover: hover) and (pointer: fine) {
       .subject-node:has(.node-inscripcion, .node-libre):hover .node-content,
       .subject-node:has(.node-inscripcion, .node-libre).selected .node-content {
@@ -543,7 +543,7 @@
      );
      pointer-events: none;
      border-radius: 6px;
-     animation: glassShine 6s ease-in-out infinite;
+     animation: glassShine 3s ease-in-out infinite;
      z-index: 1;
  }
  
@@ -659,7 +659,7 @@
      font-size: 12px;
      padding: 2px 4px;
      border-radius: 6px;
-     min-width: 24px; /* alvo de toque mÃ­nimo (DESIGN.md Â§7) */
+     min-width: 24px; /* alvo de toque mínimo (DESIGN.md §7) */
      min-height: 24px;
      opacity: 1;
      transition: opacity 0.2s ease, background-color 0.2s ease;
@@ -1155,7 +1155,7 @@
           margin-bottom: 0;
       }
 
-      /* Mini calendario: fila completa debajo de los botones en mÃ³vil */
+      /* Mini calendario: fila completa debajo de los botones en móvil */
       .tree-minical {
           flex: 1 1 100%;
           order: 99;
@@ -1165,7 +1165,7 @@
           margin: 4px 0 2px;
       }
  
- /* Row 1: â† Volver | ðŸŒ³ Modo Ãrbol | Zoom */
+ /* Row 1: ← Volver | 🌳 Modo Árbol | Zoom */
      .btn-back { order: 0; }
      .tree-top-bar h1 {
          order: 0;
@@ -1180,7 +1180,7 @@
      .toggle-switch { order: 0; margin-right: auto; }
      .btn-cartelera { order: 0; }
  
-     /* Row 3: CÃ³mo usar | Leyenda */
+     /* Row 3: Cómo usar | Leyenda */
      .btn-help { order: 0; }
      .btn-legend { order: 0; }
  
@@ -1484,7 +1484,7 @@
      box-shadow: 0 0 8px rgba(34, 211, 238, 0.4);
  }
  /* Fallback para motores antiguos sin @property: --border-angle se resuelve a 0deg
-    y la conic-gradient sigue renderizando (estÃ¡tica). */
+    y la conic-gradient sigue renderizando (estática). */
  .subject-node.cursando-active {
      --border-angle: 0deg;
  }
@@ -1515,9 +1515,9 @@
  
  /* ============================= */
 /* OPTATIVAS CON ESTADO (promovidas a la fila obligatoria) */
-/* Todos los colores vienen de variables.css (ningÃºn hex ni rgba suelto). */
+/* Todos los colores vienen de variables.css (ningún hex ni rgba suelto). */
 
-/* Bordes laterales (3px) de las tarjetas optativas promovidas: mismo token pÃºrpura
+/* Bordes laterales (3px) de las tarjetas optativas promovidas: mismo token púrpura
    que el fondo de cada card. Se ancla al nodo optativa para ganar a .node-border.status-* */
 .subject-node.optativa-aprobada .node-border { background-color: var(--optativa-aprobada); }
 .subject-node.optativa-regularizada .node-border { background-color: var(--optativa-regularizada); }
@@ -1534,7 +1534,7 @@
     background: linear-gradient(100deg, var(--optativa-cursando-start) 0%, var(--optativa-cursando-mid) 40%, var(--optativa-cursando-end) 100%);
 }
 
-/* CÃ³digo y contador de dependientes en color del estado */
+/* Código y contador de dependientes en color del estado */
 .subject-node.optativa-aprobada .node-code,
 .subject-node.optativa-aprobada .node-dependents { color: var(--optativa-aprobada-text); }
 .subject-node.optativa-regularizada .node-code,
@@ -1547,8 +1547,8 @@
 .subject-node.optativa-regularizada .node-name,
 .subject-node.optativa-cursando .node-name { color: var(--text); }
 
-/* Glass shine (reflexiÃ³n) solo en la tarjeta APROBADA, igual que la aprobada obligatoria:
-   misma animaciÃ³n glassShine (6s) y patrÃ³n de overlay blanco. Regularizada y cursando
+/* Glass shine (reflexión) solo en la tarjeta APROBADA, igual que la aprobada obligatoria:
+   misma animación glassShine (3s) y patrón de overlay blanco. Regularizada y cursando
    NO llevan este overlay. */
 .subject-node.optativa-aprobada::after {
     content: '';
@@ -1562,12 +1562,12 @@
     );
     pointer-events: none;
     border-radius: 6px;
-    animation: glassShine 6s ease-in-out infinite;
+    animation: glassShine 3s ease-in-out infinite;
     z-index: 1;
 }
 
-/* Cursando optativa: borde cÃ³nico rotante + brillo violeta.
-   Gana a .subject-node.cursando-active: mayor especificidad y se sitÃºa DESPUÃ‰S.
+/* Cursando optativa: borde cónico rotante + brillo violeta.
+   Gana a .subject-node.cursando-active: mayor especificidad y se sitúa DESPUÉS.
    Sin overlay glassShine (solo aprobada lo tiene). */
 .subject-node.cursando-active.optativa-cursando {
     background: linear-gradient(100deg, var(--optativa-cursando-start) 0%, var(--optativa-cursando-mid) 40%, var(--optativa-cursando-end) 100%);
@@ -1584,7 +1584,7 @@
 .subject-node.cursando-active.optativa-cursando .node-border { background-color: var(--optativa-cursando); }
 
 /* Tag "Optativa" dentro de .node-meta (tarjetas promovidas)
-   El color se asigna por estado en JS (--optativa-*-text) para contraste â‰¥ 4.5:1. */
+   El color se asigna por estado en JS (--optativa-*-text) para contraste ≥ 4.5:1. */
 .node-optativa-tag {
     font-size: 9px;
     margin-left: 4px;
@@ -1609,13 +1609,13 @@
      }
  }
  
- /* Action buttons: hidden on touch-primary devices (replaced by touch-and-hold FAB). Independent of screen width â€” applies to all touch devices (phones, tablets, landscape). PC with mouse/trackpad keeps hover buttons. */
+ /* Action buttons: hidden on touch-primary devices (replaced by touch-and-hold FAB). Independent of screen width — applies to all touch devices (phones, tablets, landscape). PC with mouse/trackpad keeps hover buttons. */
  @media (hover: none) and (pointer: coarse) {
      .node-actions {
          display: none !important;
      }
  }
-/* â•â•â• Otras Universidades footer â€” removable block â•â•â• */
+/* ═══ Otras Universidades footer — removable block ═══ */
 .tree-footer { text-align: center; padding: 16px 0 20px; }
 .tree-footer-link { font-size: 12px; color: var(--text-faint); text-decoration: none; letter-spacing: 0.3px; transition: color 0.2s; }
 .tree-footer-link:hover { color: var(--text); }

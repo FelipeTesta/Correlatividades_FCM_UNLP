@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Ajustes de dados + ferramentas (2026-12-19)
+
+### Changed
++ `APP/materias.js` — Informática Médica (IFM02): ano recomendado 2 → 3 (pré-requisitos inalterados).
++ `APP/arbol.css` — reflexo (glassShine) dos cards aprovados: ciclo de 6s → 3s, aplicado às obrigatórias (`.status-aprobada::after`) e às optativas promovidas (`.optativa-aprobada::after`); o brilho percorre o card 2× mais rápido.
++ `APP/arbol.css` — **correção de mojibake**: 33 trechos de dupla codificação UTF-8/CP1252 em comentários restaurados (ex.: "Ã¡rbol"→"Árbol", "â€""→"—", "ðŸŒ³"→"🌳", "â‰¥"→"≥", "â†""→"←", "â•"→"═"), incluindo bytes C1 crus (U+0081/U+0090) deixados por caracteres indefinidos no CP1252. Nenhum caractere de código/propriedade alterado; verificado com varredura completa do repositório (zero resíduos).
++ `APP/cartelera.js` + `APP/cartelera.css` — Modal "Seleccionar otras materias" (📬): as duas abas Obligatorias/Optativas foram substituídas por um único campo com duas colunas lado a lado (empilham verticalmente em telas ≤ 600px, scroll independente por coluna); novo botão "↺ Resetear" entre Guardar e Cancelar que desmarca todas as seleções; o nome da cátedra (texto miúdo) só aparece quando é diferente do nome da matéria — elimina a duplicação tipo "Biología Biología" (comparação via `normalizeCatedraName`, que também ignora sufixos "- Libre/-Regular" e acentos).
+
+### Added
++ `tools/validate-catedras.js` — script de verificação (não implantado): simula a resolução de cátedras da Cartelera (normalize + aliases + dedupe de `cartelera.js`) sobre `finales.json` + `CARTELERA_IDS` + fallbacks e lista toda matéria com ≠ 1 cátedra resolvida, optativas com mais de uma, nomes sem ID e matérias sem dados.
++ `tools/fix-mojibake.js` + `tools/check-encoding.js` — reparo de mojibake (dry-run padrão, `--apply` para escrever; classifica cada trecho como fix/legit/ambiguous e nunca toca UTF-8 válido) e verificação de resíduos (controles C1 + assinaturas de dupla codificação) em todos os `.css/.js/.html/.json/.md` do repositório.
+
 ### Página "Sobre" (2026-12-18)
 
 ### Added

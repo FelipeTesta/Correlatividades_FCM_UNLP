@@ -54,7 +54,7 @@ const materias = [
     {materia:"H0001",condicion:"aprobada"}
   ]
 },
-{ codigo:"IFM02", nombre:"Informática Médica", nombreCorto: "Inf Médica", anio:2, categoria:"bimestral", horas:50,
+{ codigo:"IFM02", nombre:"Informática Médica", nombreCorto: "Inf Médica", anio:3, categoria:"bimestral", horas:50,
   paraCursar:[
     {materia:"IFB01",condicion:"aprobada"},
     {materia:"FB001",condicion:"aprobada"},

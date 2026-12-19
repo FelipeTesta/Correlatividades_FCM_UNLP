@@ -1121,30 +1121,31 @@ a.no-pubs-link {
   color: var(--text-faint);
   margin-left: 4px;
 }
-.subscribe-tab-bar {
-  display: flex;
-  gap: 0;
-  margin: 0 0 12px 0;
+.subscribe-modal .subscribe-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.subscribe-modal .subscribe-column {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  min-width: 0;
+}
+.subscribe-modal .subscribe-column-header {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--optativa);
+  padding-bottom: 6px;
+  margin-bottom: 6px;
   border-bottom: 1px solid var(--border);
 }
-.subscribe-tab {
-  flex: 1;
-  padding: 8px 12px;
-  background: transparent;
-  color: var(--text-faint);
-  border: none;
-  border-bottom: 2px solid transparent;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 500;
-  transition: color 0.2s, border-color 0.2s;
-}
-.subscribe-tab:hover {
-  color: var(--text-muted);
-}
-.subscribe-tab.active {
-  color: var(--optativa);
-  border-bottom-color: var(--optativa);
+.subscribe-modal .subscribe-column-list {
+  max-height: 45vh;
+  overflow-y: auto;
 }
 .subscribe-year-divider {
   font-size: 11px;
@@ -1162,6 +1163,7 @@ a.no-pubs-link {
 }
 .subscribe-modal .modal-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 12px;
 }
@@ -1177,6 +1179,18 @@ a.no-pubs-link {
 }
 .subscribe-modal .btn-save:hover {
   filter: brightness(1.15);
+}
+.subscribe-modal .btn-reset {
+  padding: 10px 16px;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.subscribe-modal .btn-reset:hover {
+  color: var(--danger-text);
+  border-color: var(--danger);
 }
 .subscribe-modal .btn-cancel {
   padding: 10px 16px;
@@ -1222,9 +1236,15 @@ a.no-pubs-link {
   .btn-subscribe {
     padding: 10px 14px;
   }
-  .subscribe-tab {
+  .subscribe-modal .subscribe-columns {
+    grid-template-columns: 1fr;
+  }
+  .subscribe-modal .subscribe-column-list {
+    max-height: 35vh;
+  }
+  .subscribe-modal .btn-reset,
+  .subscribe-modal .btn-cancel {
     min-height: 44px;
-    font-size: 14px;
   }
   .subscribe-year-divider {
     font-size: 12px;
