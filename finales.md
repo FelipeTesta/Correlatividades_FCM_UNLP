@@ -97,8 +97,10 @@ Datas no formato DD/MM (ano 2027). Fonte = publicação da própria cátedra na 
 ## Notas
 
 1. **`fetch-finales.js` (Guaraní) descarta datas futuras** que não estén no Guaraní (política para a
-   tabela legada). Se o script for executado antes de o Guaraní publicar 2027, **as 147 datas acima
-   são perdidas**. Não rodá-lo até lá — ou adaptá-lo para preservar datas originadas da Cartelera.
+   tabela legada). **Decisão do usuário (22/12/2026): manter as datas da Cartelera como estão e rodar
+   o script SOMENTE em 2027, quando o SIU Guaraní lançar as datas oficiais** — nesse ponto as datas do
+   Guaraní substituem/unem às da Cartelera (em caso de divergência, o Guaraní é a fonte oficial).
+   **Não adaptar o script** para "preservar" as datas da Cartelera.
 2. **MI291 (Medicina Interna II)** não recebeu as datas 2027: espelha MI191 (datas out–dez/2026
    idênticas entre os dois códigos), mas a suposição de calendário compartilhado não foi confirmada.
    Decidir com o usuário antes de popular.

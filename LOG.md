@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 + `tools/gen-notpublished.js` + `tools/map-catedra-code.js` — apoios do rastreio (última pub. por cátedra sem datas; resolução cátedra→código do finales.json).
 
 ### Notes
-+ **Aviso — `fetch-finales.js`:** o script descarta datas futuras ausentes do Guaraní (política para a tabela legada). Se for executado antes o Guaraní publicar 2027, as 147 datas novas são perdidas — não rodá-lo até lá, ou adaptá-lo para preservar datas originadas da Cartelera.
++ **Aviso — `fetch-finales.js`:** o script descarta datas futuras ausentes do Guaraní (política para a tabela legada). **Decisão do usuário (22/12/2026):** manter as datas da Cartelera como estão e rodar o script **somente em 2027**, quando o SIU Guaraní lançar as datas oficiais (nesse ponto o Guaraní substitui as da Cartelera; em divergência, o Guaraní é a fonte oficial). Não adaptar o script.
 + MI291 (Medicina Interna II) **não** recebeu as datas 2027: espelha MI191 (dates out–dez/2026 idênticas), mas a suposição de calendário compartilhado não foi confirmada — decidir com o usuário.
 + Inmunología (pub. 10119): corpo traz cabeçalho "2026", porém título é 2027 e as datas só fecham como segundas-feiras de 2027 → registradas como 2027.
 + Sem datas 2027 publicadas (nada a adicionar): Anatomía A (só cronograma de cursada), Patología A, Pediatría B, Cirugía B/D, Trasplante-Libre (modalidade não especificada na publicação).
