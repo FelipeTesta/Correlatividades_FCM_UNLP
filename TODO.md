@@ -227,6 +227,7 @@ Fonte oficial principal: med.unlp.edu.ar/index.php/inscripciones (worker avisa p
 ## Backlog general del proyecto
 (Pendencias fora do escopo "Otras Universidades" — movidas de AGENTS.md, 2026-10-09)
 
+- [ ] **Re-verificar as 41 matérias que NÃO publicaram datas de finais 2027 na Cartelera** (semana de 29/12/2026): rodar `node tools/scan-cartelera.js` + `node tools/scan-final-sweep.js`, comparar com `finales.md` (§"Não publicaram"), adicionar as datas novas a `APP/finales/finales.json` (mesmar formato de `tools/add-cartelera-2027.js`) e atualizar os checkboxes de `finales.md`. Decidir também: popular MI291 (espelho de MI191?) e adaptar o `fetch-finales.js` para não descartar as datas da Cartelera (ver Nota 1 de `finales.md`).
 - [ ] **Sistema de diseño — pendências da auditoria visual de 2026-10-16** (fonte de verdade: `DESIGN.md`):
   - [x] Estandarizar botões — **FEITO (etapa 1, rama `design/visual-system`)**: vocabulário único em `DESIGN.md` §4.1 (radius 6px, `13px`/500, secundário neutro, chip compacto, destrutivo `--danger`, preenchido só para estado ativo/selecionado, ícone 24×24); aplicado em `style.css`/`arbol.css`/`cartelera.css`; hex soltos (`#fff`/`#f87171`/`#555`/`#1a1a2e`) removidos
   - [x] Modo Árbol: etiquetas de ano — **FEITO (etapa 2)**: `AÑO N` agora 20px/700 em `--text` (mobile 13px); a cor de estado (`--cursando`) deixou de ser usada decorativamente

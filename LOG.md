@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Datas de finais 2027 via Cartelera (2026-12-22)
+
+### Added
++ `APP/finales/finales.json` — **147 datas de fevereiro–abril de 2027** raspadas das publicações das próprias cátedras na Cartelera UNLP (cartelera.med.unlp.edu.ar): 31 chaves de cátedra em 21 matérias — Anatomía B, Bioquímica y Biología Molecular, Biología, Ciencias Exactas (Regular + Libre só a mesa de fevereiro "regulares y libres"), Ciencias Sociales, Cirugía A/C/E, Dermatología, Farmacología Básica, Fisiología, Infectología, Informática Médica, Inglés Médico (Reg + Libre), Inmunología (Reg + Libre), Medicina Interna A–F, Microbiología, Neurología, Otorrinolaringología, Patología B, Pediatría A, Toxicología e Trasplante de Órganos (só Regular). Labels `DD/MM` (convenção do `fetch-finales.js`); todos os dias da semana conferidos contra os explicitados nas publicações. Merge idempotente via `tools/add-cartelera-2027.js` (dataset documentado no próprio script, com a publicação de origem de cada cátedra).
++ `tools/scan-cartelera.js` — varre as 69 páginas de cátedra da Cartelera e faz dump das publicações (recon).
++ `tools/scan-final-sweep.js` — varredura exaustiva: busca o corpo de toda publicação finals-related de out–dez/2026 e sinaliza datas fev/mar/abr em formato `2027` e `/27`.
++ `tools/extract_mif_pdf.py` — extrai texto de PDF (PyMuPDF) usado quando a publicação traz as datas em anexo (caso de Medicina Interna F: PDF no Google Drive).
++ `finales.md` (raiz) — rastreio 2027: tabela das 28 cátedras que publicaram (datas + fonte) e das 41 que não publicaram (última pub. finals-related como pista + checkboxes para a re-verificação da semana que vem); notas sobre MI291, Inmunología e o aviso do `fetch-finales.js`.
++ `tools/gen-notpublished.js` + `tools/map-catedra-code.js` — apoios do rastreio (última pub. por cátedra sem datas; resolução cátedra→código do finales.json).
+
+### Notes
++ **Aviso — `fetch-finales.js`:** o script descarta datas futuras ausentes do Guaraní (política para a tabela legada). Se for executado antes o Guaraní publicar 2027, as 147 datas novas são perdidas — não rodá-lo até lá, ou adaptá-lo para preservar datas originadas da Cartelera.
++ MI291 (Medicina Interna II) **não** recebeu as datas 2027: espelha MI191 (dates out–dez/2026 idênticas), mas a suposição de calendário compartilhado não foi confirmada — decidir com o usuário.
++ Inmunología (pub. 10119): corpo traz cabeçalho "2026", porém título é 2027 e as datas só fecham como segundas-feiras de 2027 → registradas como 2027.
++ Sem datas 2027 publicadas (nada a adicionar): Anatomía A (só cronograma de cursada), Patología A, Pediatría B, Cirugía B/D, Trasplante-Libre (modalidade não especificada na publicação).
+
 ### Ajustes de dados + ferramentas (2026-12-19)
 
 ### Changed
